@@ -62,7 +62,6 @@ target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${CONFIG_ARCH}/bits
         DESTINATION libk/include
-        COMPONENT ${COMPONENT_NAME}
         FILES_MATCHING
         PATTERN "*.h"
         )
