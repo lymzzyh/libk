@@ -1,0 +1,4 @@
+# 包含子文件夹
+if(CONFIG_ARCH)
+ADD_SUBDIR(${CONFIG_ARCH})
+endif(CONFIG_ARCH)
