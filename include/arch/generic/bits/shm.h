@@ -14,7 +14,7 @@ struct shmid_ds {
 };
 
 struct shminfo {
-    unsigned long shmmax, shmmin, shmmni, shmseg, shmall, ___unused[4];
+    unsigned long shmmax, shmmin, shmmni, shmseg, shmall, ___reserved[4];
 };
 
 struct shm_info {

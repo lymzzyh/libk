@@ -34,7 +34,7 @@ struct utmpx {
 #endif
     struct timeval ut_tv;
     unsigned       ut_addr_v6[4];
-    char           __unused[20];
+    char           __reserved[20];
 };
 
 void          endutxent (void);

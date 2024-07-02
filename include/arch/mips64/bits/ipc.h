@@ -7,6 +7,6 @@ struct ipc_perm {
     mode_t        mode;
     int           __ipc_perm_seq;
     int           __pad1;
-    unsigned long __unused1;
-    unsigned long __unused2;
+    unsigned long __reserved1;
+    unsigned long __reserved2;
 };

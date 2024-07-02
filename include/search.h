@@ -36,8 +36,8 @@ ENTRY *hsearch (ENTRY, ACTION);
 #ifdef _GNU_SOURCE
 struct hsearch_data {
     struct __tab *__tab;
-    unsigned int  __unused1;
-    unsigned int  __unused2;
+    unsigned int  __reserved1;
+    unsigned int  __reserved2;
 };
 
 int  hcreate_r (size_t, struct hsearch_data *);

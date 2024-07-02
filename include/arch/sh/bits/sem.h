@@ -11,8 +11,8 @@ struct semid_ds {
     char           __sem_nsems_pad[sizeof (long) - sizeof (short)];
     unsigned short sem_nsems;
 #endif
-    long   __unused3;
-    long   __unused4;
+    long   __reserved3;
+    long   __reserved4;
     time_t sem_otime;
     time_t sem_ctime;
 };

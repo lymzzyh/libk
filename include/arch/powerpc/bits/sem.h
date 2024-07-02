@@ -5,8 +5,8 @@ struct semid_ds {
     unsigned long   __sem_ctime_hi;
     unsigned long   __sem_ctime_lo;
     unsigned short  __sem_nsems_pad, sem_nsems;
-    long            __unused3;
-    long            __unused4;
+    long            __reserved3;
+    long            __reserved4;
     time_t          sem_otime;
     time_t          sem_ctime;
 };
