@@ -20,6 +20,7 @@ extern "C"
 #define __NEED_time_t
 #define __NEED_clock_t
 #define __NEED_struct_timespec
+#define __NEED_struct_timespec64
 
 #if defined(_POSIX_SOURCE) || defined(_POSIX_C_SOURCE)                         \
     || defined(_XOPEN_SOURCE) || defined(_GNU_SOURCE) || defined(_BSD_SOURCE)
@@ -50,7 +51,12 @@ struct tm {
     const char *__tm_zone;
 };
 
-clock_t    clock (void);
+struct timespec64 {
+    long long    tv_sec;     /* seconds */
+    long long    tv_nsec;    /* nanoseconds */
+};
+
+clock_t    clock(void);
 time_t     time (time_t *);
 double     difftime (time_t, time_t);
 time_t     mktime (struct tm *);
@@ -60,7 +66,7 @@ struct tm *gmtime (const time_t *);
 struct tm *localtime (const time_t *);
 char      *asctime (const struct tm *);
 char      *ctime (const time_t *);
-int        timespec_get (struct timespec *, int);
+int        timespec_get (struct timespec64 *, int);
 
 #define CLOCKS_PER_SEC 1000000L
 
@@ -99,12 +105,12 @@ struct itimerspec {
 
 #define TIMER_ABSTIME 1
 
-int nanosleep (const struct timespec *, struct timespec *);
-int clock_getres (clockid_t, struct timespec *);
-int clock_gettime (clockid_t, struct timespec *);
-int clock_settime (clockid_t, const struct timespec *);
-int clock_nanosleep (clockid_t, int, const struct timespec *,
-                     struct timespec *);
+int nanosleep (const struct timespec64 *, struct timespec64 *);
+int clock_getres (clockid_t, struct timespec64 *);
+int clock_gettime (clockid_t, struct timespec64 *);
+int clock_settime (clockid_t, const struct timespec64 *);
+int clock_nanosleep (clockid_t, int, const struct timespec64 *,
+                     struct timespec64 *);
 int clock_getcpuclockid (pid_t, clockid_t *);
 
 struct sigevent;
