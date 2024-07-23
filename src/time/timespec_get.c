@@ -2,7 +2,7 @@
 
 /* There is no other implemented value than TIME_UTC; all other values
  * are considered erroneous. */
-int timespec_get (struct timespec *ts, int base)
+int timespec_get (struct timespec64 *ts, int base)
 {
     if (base != TIME_UTC)
         return 0;

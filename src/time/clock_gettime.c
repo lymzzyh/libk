@@ -1,7 +1,7 @@
 #include <time.h>
 #include <time_internal.h>
 
-int __clock_gettime (clockid_t clk, struct timespec *ts)
+int __clock_gettime (clockid_t clk, struct timespec64 *ts)
 {
     int ret;
 

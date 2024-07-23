@@ -4,6 +4,7 @@
 #include <sys/types.h>
 #define __NEED_struct_timespec
 #include <bits/alltypes.h>
+#include <time.h>
 
 int kernel_clock_getres (clockid_t clockid, struct timespec64 *res);
 int kernel_clock_gettime64 (clockid_t clk, struct timespec64 *ts);
