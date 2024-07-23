@@ -107,7 +107,7 @@ struct itimerspec {
 
 int nanosleep (const struct timespec64 *, struct timespec64 *);
 int clock_getres (clockid_t, struct timespec64 *);
-int clock_gettime (clockid_t, struct timespec64 *);
+int clock_gettime (clockid_t, struct timespec *);
 int clock_settime (clockid_t, const struct timespec64 *);
 int clock_nanosleep (clockid_t, int, const struct timespec64 *,
                      struct timespec64 *);
