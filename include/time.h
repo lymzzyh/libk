@@ -56,6 +56,11 @@ struct timespec64 {
     long long    tv_nsec;    /* nanoseconds */
 };
 
+struct timespec32 {
+    unsigned int tv_sec;     /* seconds */
+    unsigned int tv_nsec;    /* nanoseconds */
+};
+
 clock_t    clock(void);
 time_t     time (time_t *);
 double     difftime (time_t, time_t);
