@@ -7,7 +7,7 @@
 
 #include "__dirent.h"
 
-int vfs_getdents (unsigned int fd, struct dirent *dirent, unsigned int count)
+int vfs_getdents (int fd, struct dirent *dirent, unsigned int count)
 {
     int len = 0;
     int i;

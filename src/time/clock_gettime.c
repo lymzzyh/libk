@@ -6,7 +6,7 @@ int __clock_gettime (clockid_t clk, struct timespec *ts)
     int ret;
     struct timespec64 tp;
 
-    ret = kernel_clock_gettime64(clk, &tp);
+    ret = kernel_clock_gettime(clk, &tp);
     if (ts)
     {
         ts->tv_sec = tp.tv_sec;

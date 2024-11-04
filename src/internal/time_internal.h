@@ -7,7 +7,7 @@
 #include <time.h>
 
 int kernel_clock_getres (clockid_t clockid, struct timespec64 *res);
-int kernel_clock_gettime64 (clockid_t clk, struct timespec64 *ts);
+int kernel_clock_gettime (clockid_t clk, struct timespec64 *ts);
 int kernel_clock_nanosleep (clockid_t clockid, int flags,
                             const struct timespec64 *rqtp, struct timespec64 *rmtp);
 int kernel_clock_settime (clockid_t clock_id, const struct timespec64 *tp);
