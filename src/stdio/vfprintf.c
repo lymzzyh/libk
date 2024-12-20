@@ -60,6 +60,7 @@ enum
     UIPTR,
     DBL,
     LDBL,
+    SPTR,
     NOARG,
     MAXSTATE
 };
@@ -69,8 +70,8 @@ enum
 static const unsigned char states[]['z' - 'A' + 1] = {
     {
      /* 0: bare types */
-     S ('d') = INT,S ('i') = INT,S ('o') = UINT,S ('u') = UINT,
-     S ('x') = UINT,S ('X') = UINT,S ('e') = DBL,   S ('f') = DBL,
+     S ('d') = INT,   S ('i') = INT,  S ('o') = UINT,  S ('u') = UINT,
+     S ('x') = UINT,  S ('X') = UINT, S ('e') = DBL,   S ('f') = DBL,
      S ('g') = DBL,   S ('a') = DBL,  S ('E') = DBL,   S ('F') = DBL,
      S ('G') = DBL,   S ('A') = DBL,  S ('c') = CHAR,  S ('C') = INT,
      S ('s') = PTR,   S ('S') = PTR,  S ('p') = UIPTR, S ('n') = PTR,
@@ -160,7 +161,7 @@ static const unsigned char states[]['z' - 'A' + 1] = {
      S ('x') = UMAX,
      S ('X') = UMAX,
      S ('n') = PTR,
-     }
+     },
 };
 
 #define OOB(x) ((unsigned)(x) - 'A' > 'z' - 'A')
@@ -169,9 +170,19 @@ union arg
 {
     uintmax_t   i;
     long double f;
-    void       *p;
+    struct
+    {
+        void *p;
+        long ps;
+    };
 };
 
+struct symtab_item {
+    const char *sym_name;  /* A pointer to the symbol name string */
+    const void *sym_value; /* The value associated with the string */
+};
+
+extern const struct symtab_item *allsyms_findbyvalue(void *value, size_t *size);
 static void pop_arg (union arg *arg, int type, va_list *ap)
 {
     switch (type)
@@ -229,6 +240,17 @@ static void pop_arg (union arg *arg, int type, va_list *ap)
         break;
     case LDBL:
         arg->f = va_arg (*ap, long double);
+        break;
+    case SPTR:
+    {
+        const struct symtab_item *symtab;
+        size_t size;
+        arg->p = va_arg(*ap, void *);
+        arg->ps = 0;
+        symtab = allsyms_findbyvalue(arg->p, &size);
+        if (symtab && arg->p == symtab->sym_value)
+            arg->p = (void *) symtab->sym_name, arg->ps = 1;
+    }
     }
 }
 
@@ -632,7 +654,7 @@ static int printf_core (FILE *f, const char *fmt, va_list *ap,
     char       *a, *z, *s = (char *)fmt;
     unsigned    l10n = 0, fl;
     int         w, p, xp;
-    union arg   arg;
+    union arg   arg = {0};
     int         argpos;
     unsigned    st, ps;
     int         cnt = 0, l = 0;
@@ -743,13 +765,16 @@ static int printf_core (FILE *f, const char *fmt, va_list *ap,
         st = 0;
         do
         {
-            if (OOB (*s))
+            if (OOB(*s))
                 goto inval;
             ps = st;
-            st = states[st] S (*s++);
+            st = states[st] S(*s++);
+            if (st == UIPTR && *s == 's')
+                st = SPTR, s++;
         } while (st - 1 < STOP);
         if (!st)
             goto inval;
+
 
         /* Check validity of argument type (nl/normal) */
         if (st == NOARG)
@@ -778,6 +803,9 @@ static int printf_core (FILE *f, const char *fmt, va_list *ap,
         /* Transform ls,lc -> S,C */
         if (ps && (t & 15) == 3)
             t &= ~32;
+
+        if (st == SPTR)
+            t = 'p';
 
         /* - and 0 flags are mutually exclusive */
         if (fl & LEFT_ADJ)
@@ -812,7 +840,17 @@ static int printf_core (FILE *f, const char *fmt, va_list *ap,
             }
             continue;
         case 'p':
-            p = MAX (p, 2 * sizeof (void *));
+            if (arg.ps)
+            {
+                a = arg.p ? arg.p : "(null)";
+                z = a + strnlen (a, p < 0 ? INT_MAX : p);
+                if (p < 0 && *z)
+                    goto overflow;
+                p = z - a;
+                fl &= ~ZERO_PAD;
+                break;
+            }
+            p = MAX(p, 2 * sizeof(void *));
             t = 'x';
             fl |= ALT_FORM;
         case 'x':
@@ -867,9 +905,8 @@ static int printf_core (FILE *f, const char *fmt, va_list *ap,
         case 'm':
             if (1)
                 a = strerror (errno);
-            else
-            case 's':
-                a = arg.p ? arg.p : "(null)";
+        case 's':
+            a = arg.p ? arg.p : "(null)";
             z = a + strnlen (a, p < 0 ? INT_MAX : p);
             if (p < 0 && *z)
                 goto overflow;
