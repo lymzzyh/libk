@@ -842,6 +842,7 @@ static int printf_core (FILE *f, const char *fmt, va_list *ap,
         case 'p':
             if (arg.ps)
             {
+                arg.ps = 0;
                 a = arg.p ? arg.p : "(null)";
                 z = a + strnlen (a, p < 0 ? INT_MAX : p);
                 if (p < 0 && *z)
