@@ -141,7 +141,17 @@ __CPU_op_func_S (AND, &) __CPU_op_func_S (OR, |) __CPU_op_func_S (XOR, ^)
 #define CPU_AND(d, s1, s2) CPU_AND_S (sizeof (cpu_set_t), d, s1, s2)
 #define CPU_OR(d, s1, s2)  CPU_OR_S (sizeof (cpu_set_t), d, s1, s2)
 #define CPU_XOR(d, s1, s2) CPU_XOR_S (sizeof (cpu_set_t), d, s1, s2)
-#define CPU_COUNT(set)     CPU_COUNT_S (sizeof (cpu_set_t), set)
+
+#ifdef CONFIG_OS_LP64
+#define CPU_COUNT(set)     (__builtin_popcountl(((unsigned long *)set)[0]) + \
+                              __builtin_popcountl(((unsigned long *)set)[1]))
+#else
+#define CPU_COUNT(set)     (__builtin_popcountl(((unsigned long *)set)[0]) + \
+                             __builtin_popcountl(((unsigned long *)set)[1]) + \
+                             __builtin_popcountl(((unsigned long *)set)[2]) + \
+                             __builtin_popcountl(((unsigned long *)set)[3]))
+#endif
+
 #define CPU_ZERO(set)      CPU_ZERO_S (sizeof (cpu_set_t), set)
 #define CPU_EQUAL(s1, s2)  CPU_EQUAL_S (sizeof (cpu_set_t), s1, s2)
 
