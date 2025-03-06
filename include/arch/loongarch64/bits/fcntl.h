@@ -2,7 +2,7 @@
 #ifndef _ASM_GENERIC_FCNTL_H
 #define _ASM_GENERIC_FCNTL_H
 
-#include <linux/types.h>
+//#include <linux/types.h>
 
 /*
  * FMODE_EXEC is 0x20
@@ -133,6 +133,7 @@
 #define F_GETOWNER_UIDS	17
 #endif
 
+
 /*
  * Open File Description Locks
  *
@@ -145,6 +146,8 @@
  * locks, and they are only released automatically when the last reference to
  * the the open file against which they were acquired is put.
  */
+
+ /*
 #define F_OFD_GETLK	36
 #define F_OFD_SETLK	37
 #define F_OFD_SETLKW	38
@@ -153,46 +156,47 @@
 #define F_OWNER_PID	1
 #define F_OWNER_PGRP	2
 
+
 struct f_owner_ex {
 	int	type;
 	__kernel_pid_t	pid;
 };
+*/
 
 /* for F_[GET|SET]FL */
-#define FD_CLOEXEC	1	/* actually anything with low bit set goes */
+//#define FD_CLOEXEC	1	/* actually anything with low bit set goes */
 
 /* for posix fcntl() and lockf() */
-#ifndef F_RDLCK
-#define F_RDLCK		0
-#define F_WRLCK		1
-#define F_UNLCK		2
-#endif
+//#ifndef F_RDLCK
+//#define F_RDLCK		0
+//#define F_WRLCK		1
+//#define F_UNLCK		2
+//#endif
 
 /* for old implementation of bsd flock () */
-#ifndef F_EXLCK
-#define F_EXLCK		4	/* or 3 */
-#define F_SHLCK		8	/* or 4 */
-#endif
+//#ifndef F_EXLCK
+//#define F_EXLCK		4	/* or 3 */
+//#define F_SHLCK		8	/* or 4 */
+//#endif
 
 /* operations for bsd flock(), also used by the kernel implementation */
-#define LOCK_SH		1	/* shared lock */
-#define LOCK_EX		2	/* exclusive lock */
-#define LOCK_NB		4	/* or'd with one of the above to prevent
-				   blocking */
-#define LOCK_UN		8	/* remove lock */
+//#define LOCK_SH		1	/* shared lock */
+//#define LOCK_EX		2	/* exclusive lock */
+//#define LOCK_NB		4	/* or'd with one of the above to prevent blocking */
+//#define LOCK_UN		8	/* remove lock */
 
-#define LOCK_MAND	32	/* This is a mandatory flock ... */
-#define LOCK_READ	64	/* which allows concurrent read operations */
-#define LOCK_WRITE	128	/* which allows concurrent write operations */
-#define LOCK_RW		192	/* which allows concurrent read & write ops */
+//#define LOCK_MAND	32	/* This is a mandatory flock ... */
+//#define LOCK_READ	64	/* which allows concurrent read operations */
+//#define LOCK_WRITE	128	/* which allows concurrent write operations */
+//#define LOCK_RW		192	/* which allows concurrent read & write ops */
 
-#define F_LINUX_SPECIFIC_BASE	1024
+//#define F_LINUX_SPECIFIC_BASE	1024
 
-#ifndef HAVE_ARCH_STRUCT_FLOCK
-#ifndef __ARCH_FLOCK_PAD
-#define __ARCH_FLOCK_PAD
-#endif
-
+//#ifndef HAVE_ARCH_STRUCT_FLOCK
+//#ifndef __ARCH_FLOCK_PAD
+//#define __ARCH_FLOCK_PAD
+//#endif
+/*
 struct flock {
 	short	l_type;
 	short	l_whence;
@@ -202,7 +206,8 @@ struct flock {
 	__ARCH_FLOCK_PAD
 };
 #endif
-
+*/
+/*
 #ifndef HAVE_ARCH_STRUCT_FLOCK64
 #ifndef __ARCH_FLOCK64_PAD
 #define __ARCH_FLOCK64_PAD
@@ -217,5 +222,5 @@ struct flock64 {
 	__ARCH_FLOCK64_PAD
 };
 #endif
-
+*/
 #endif /* _ASM_GENERIC_FCNTL_H */
