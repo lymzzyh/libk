@@ -65,7 +65,7 @@
 
 #ifndef O_ASYNC
 # define O_ASYNC	 020000
-
+#endif
 
 /*
  * Before Linux 2.6.33 only O_DSYNC semantics were implemented, but using
