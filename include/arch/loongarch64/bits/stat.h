@@ -11,12 +11,13 @@ struct stat {
 	int		st_blksize;	/* Optimal block size for I/O.  */
 	int		__pad2;
 	long		st_blocks;	/* Number 512-byte blocks allocated. */
-	long		st_atime;	/* Time of last access.  */
+	long		st_atim;	/* Time of last access.  */
 	unsigned long	st_atime_nsec;
-	long		st_mtime;	/* Time of last modification.  */
+	long		st_mtim;	/* Time of last modification.  */
 	unsigned long	st_mtime_nsec;
-	long		st_ctime;	/* Time of last status change.  */
+	long		st_ctim;	/* Time of last status change.  */
 	unsigned long	st_ctime_nsec;
 	unsigned int	__unused4;
 	unsigned int	__unused5;
 };
+
