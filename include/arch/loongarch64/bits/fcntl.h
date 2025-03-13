@@ -63,6 +63,10 @@
 #define O_CLOEXEC	02000000	/* set close_on_exec */
 #endif
 
+#ifndef O_ASYNC
+# define O_ASYNC	 020000
+
+
 /*
  * Before Linux 2.6.33 only O_DSYNC semantics were implemented, but using
  * the O_SYNC flag.  We continue to use the existing numerical value
@@ -131,6 +135,25 @@
 
 #ifndef F_GETOWNER_UIDS
 #define F_GETOWNER_UIDS	17
+#endif
+
+
+
+#ifndef F_GETLK
+# ifndef __USE_FILE_OFFSET64
+#  define F_GETLK	5	/* Get record locking info.  */
+#  define F_SETLK	6	/* Set record locking info (non-blocking).  */
+#  define F_SETLKW	7	/* Set record locking info (blocking).  */
+# else
+#  define F_GETLK	F_GETLK64  /* Get record locking info.  */
+#  define F_SETLK	F_SETLK64  /* Set record locking info (non-blocking).*/
+#  define F_SETLKW	F_SETLKW64 /* Set record locking info (blocking).  */
+# endif
+#endif
+#ifndef F_GETLK64
+# define F_GETLK64	12	/* Get record locking info.  */
+# define F_SETLK64	13	/* Set record locking info (non-blocking).  */
+# define F_SETLKW64	14	/* Set record locking info (blocking).  */
 #endif
 
 
