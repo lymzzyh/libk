@@ -60,17 +60,35 @@ target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/include)
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${CONFIG_ARCH}/bits
-        DESTINATION libk/include
-        FILES_MATCHING
-        PATTERN "*.h"
-        )
-install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/generic/bits
-        DESTINATION libk/include
+# 获取 arch 和 generic 目录下的所有头文件
+file(GLOB ARCH_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${CONFIG_ARCH}/bits/*.h")
+file(GLOB GENERIC_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/include/arch/generic/bits/*.h")
+
+# 创建一个映射，用于记录已处理的文件名
+set(PROCESSED_HEADERS)
+
+# 安装 arch 目录下的所有头文件
+foreach(ARCH_FILE ${ARCH_HEADERS})
+    get_filename_component(FILENAME "${ARCH_FILE}" NAME)
+    list(APPEND PROCESSED_HEADERS "${FILENAME}")
+    install(FILES "${ARCH_FILE}" 
+        DESTINATION libk/include/bits
         COMPONENT ${COMPONENT_NAME}
-        FILES_MATCHING
-        PATTERN "*.h"
+    )
+endforeach()
+
+# 安装 generic 目录下的头文件，如果它们未在 arch 中出现
+foreach(GENERIC_FILE ${GENERIC_HEADERS})
+    get_filename_component(FILENAME "${GENERIC_FILE}" NAME)
+    list(FIND PROCESSED_HEADERS "${FILENAME}" INDEX)
+    if(INDEX EQUAL -1)
+    install(FILES "${GENERIC_FILE}" 
+        DESTINATION libk/include/bits
+        COMPONENT ${COMPONENT_NAME}
         )
+    endif()
+endforeach()
+
 install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include
         DESTINATION libk
         COMPONENT ${COMPONENT_NAME}
