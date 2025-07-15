@@ -15,4 +15,4 @@ TYPEDEF double double_t;
 TYPEDEF struct { long long __ll; long double __ld; } max_align_t;
 
 TYPEDEF unsigned nlink_t;
-TYPEDEF int blksize_t;
+TYPEDEF int blksize_t
