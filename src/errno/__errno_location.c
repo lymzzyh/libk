@@ -1,10 +1,11 @@
 #include <errno.h>
 
-int g_errno_val;
+int *ttos_task_errno (void);
 
 int *__errno_location (void)
 {
-    return &g_errno_val;
+    return ttos_task_errno();
 }
 
 weak_alias (__errno_location, ___errno_location);
+
