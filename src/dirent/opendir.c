@@ -12,7 +12,7 @@ DIR *opendir (const char *name)
     int  fd;
     DIR *dir;
 
-    if ((fd = open (name, O_RDONLY | O_DIRECTORY | O_CLOEXEC)) < 0)
+    if ((fd = vfs_open (name, O_RDONLY | O_DIRECTORY | O_CLOEXEC)) < 0)
         return 0;
     if (!(dir = calloc (1, sizeof *dir)))
     {
