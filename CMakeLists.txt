@@ -13,7 +13,7 @@ endmacro()
 
 project(${COMPONENT_NAME} C ASM CXX)
 
-add_library(${COMPONENT_NAME} STATIC)
+add_library(${COMPONENT_NAME} STATIC version.c)
 
 ADD_SUBDIR(src)
 
@@ -45,11 +45,21 @@ set_property(TARGET libk_headers APPEND PROPERTY
 add_dependencies(${COMPONENT_NAME} libk_headers)
 
 
+generate_git_version(
+    "libk"
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_BINARY_DIR}/git_version.h
+)
+
+add_dependencies(${COMPONENT_NAME} ${GIT_VERSION_TARGET})
+
+
 target_compile_definitions(${COMPONENT_NAME} PRIVATE -D_XOPEN_SOURCE=700)
 target_compile_options(${COMPONENT_NAME} PRIVATE -std=c99)
 target_compile_options(${COMPONENT_NAME} PRIVATE -ffreestanding)
 target_compile_options(${COMPONENT_NAME} PRIVATE -nostdinc -Wno-incompatible-pointer-types)
 target_compile_options(${COMPONENT_NAME} PRIVATE -Wno-incompatible-pointer-types)
+target_compile_options(${COMPONENT_NAME} PRIVATE -Wa,--noexecstack)
 
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${OS_ARCH})
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/generic)
@@ -57,6 +67,8 @@ target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/include)
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/include)
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/include)
 
 target_link_libraries(${COMPONENT_NAME} PRIVATE m)
 
