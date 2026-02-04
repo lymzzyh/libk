@@ -84,8 +84,8 @@ foreach(ARCH_FILE ${ARCH_HEADERS})
     get_filename_component(FILENAME "${ARCH_FILE}" NAME)
     list(APPEND PROCESSED_HEADERS "${FILENAME}")
     install(FILES "${ARCH_FILE}" 
-        DESTINATION libk/include/bits
-        COMPONENT ${COMPONENT_NAME}
+        DESTINATION libk/bits
+        COMPONENT sdk
     )
 endforeach()
 
@@ -95,26 +95,28 @@ foreach(GENERIC_FILE ${GENERIC_HEADERS})
     list(FIND PROCESSED_HEADERS "${FILENAME}" INDEX)
     if(INDEX EQUAL -1)
     install(FILES "${GENERIC_FILE}" 
-        DESTINATION libk/include/bits
-        COMPONENT ${COMPONENT_NAME}
-        )
+        DESTINATION libk/bits
+        COMPONENT sdk
+    )
     endif()
 endforeach()
 
-install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include
-        DESTINATION libk
-        COMPONENT ${COMPONENT_NAME}
-        FILES_MATCHING
-        PATTERN "*.h"
-        )
-install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include
-        DESTINATION libk
-        COMPONENT ${COMPONENT_NAME}
-        FILES_MATCHING
-        PATTERN "*.h"
-        PATTERN "*/arch" EXCLUDE
-        )
-install(TARGETS ${COMPONENT_NAME} DESTINATION libk/libs COMPONENT ${COMPONENT_NAME})
+install(
+    DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include/
+    DESTINATION libk
+    COMPONENT sdk
+    FILES_MATCHING
+    PATTERN "*.h"
+)
+
+install(
+    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
+    DESTINATION libk
+    COMPONENT sdk
+    FILES_MATCHING
+    PATTERN "*.h"
+    PATTERN "*/arch" EXCLUDE
+)
 
 os_register_component(${COMPONENT_NAME})
 
