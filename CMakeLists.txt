@@ -20,14 +20,14 @@ ADD_SUBDIR(src)
 make_directory(${CMAKE_CURRENT_BINARY_DIR}/include/bits)
 
 add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/include/bits/syscall.h
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${OS_ARCH}/bits
+                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${CPU_ARCH}/bits
                     COMMAND cp syscall.h.in ${CMAKE_CURRENT_BINARY_DIR}/include/bits/syscall.h
                     COMMAND sed -n -e s/__NR_/SYS_/p < syscall.h.in >> ${CMAKE_CURRENT_BINARY_DIR}/include/bits/syscall.h
                     )
 
 add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/include/bits/alltypes.h
                     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                    COMMAND sed -f tools/mkalltypes.sed include/arch/${OS_ARCH}/bits/alltypes.h.in include/alltypes.h.in > ${CMAKE_CURRENT_BINARY_DIR}/include/bits/alltypes.h
+                    COMMAND sed -f tools/mkalltypes.sed include/arch/${CPU_ARCH}/bits/alltypes.h.in include/alltypes.h.in > ${CMAKE_CURRENT_BINARY_DIR}/include/bits/alltypes.h
                     )
 
 set(LIBK_GENERATED_HEADERS
@@ -61,7 +61,7 @@ target_compile_options(${COMPONENT_NAME} PRIVATE -nostdinc -Wno-incompatible-poi
 target_compile_options(${COMPONENT_NAME} PRIVATE -Wno-incompatible-pointer-types)
 target_compile_options(${COMPONENT_NAME} PRIVATE -Wa,--noexecstack)
 
-target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${OS_ARCH})
+target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${CPU_ARCH})
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/generic)
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/internal)
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/include)
@@ -73,7 +73,7 @@ target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/include
 target_link_libraries(${COMPONENT_NAME} PRIVATE m)
 
 # 获取 arch 和 generic 目录下的所有头文件
-file(GLOB ARCH_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${OS_ARCH}/bits/*.h")
+file(GLOB ARCH_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${CPU_ARCH}/bits/*.h")
 file(GLOB GENERIC_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/include/arch/generic/bits/*.h")
 
 # 创建一个映射，用于记录已处理的文件名
@@ -125,12 +125,12 @@ add_library(libk_interface INTERFACE)
 # ---- 公共 include 路径 ----
 target_include_directories(libk_interface INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${OS_ARCH}
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${CPU_ARCH}
     ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/generic
     ${CMAKE_CURRENT_BINARY_DIR}/include
 )
 
-message(STATUS "libk_interface OS_ARCH=${OS_ARCH} PATH ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${OS_ARCH}/")
+message(STATUS "libk_interface CPU_ARCH=${CPU_ARCH} PATH ${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${CPU_ARCH}/")
 target_link_libraries(os_common_interface INTERFACE libk_interface)
 
 add_dependencies(libk_interface libk_headers)
