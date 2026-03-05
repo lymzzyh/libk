@@ -70,7 +70,7 @@ target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 target_include_directories(${COMPONENT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/include)
 
-target_link_libraries(${COMPONENT_NAME} PRIVATE m)
+target_link_libraries(${COMPONENT_NAME} PRIVATE os_common_interface m)
 
 # 获取 arch 和 generic 目录下的所有头文件
 file(GLOB ARCH_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/include/arch/${CPU_ARCH}/bits/*.h")
